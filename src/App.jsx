@@ -103,6 +103,7 @@ const PARTNERS = [
   ['Rainier','Materials','https://www.facebook.com/DAVN.vn/posts/pfbid026ZahT3yTcpf2T7TEZFkz9RuQNFpQwdkv2MCN57XcGiB5LN8RDGmve3PWAiAyShdl'],
   ['VIA','Education','https://drive.google.com/drive/folders/1TKJ1UxuJWfu_LEqE2ey9hslxnmFzneLZ'],
   ['LEGO','Education','https://www.behance.net/gallery/106955351/LEGO-Education'],
+  ['hutech','Education','https://web.facebook.com/share/p/1DPsBxubxX/'],
   ['HUTECHxd','Education','https://www.facebook.com/DAVN.vn/posts/pfbid02ou6bx85cciWPoxNcq4HN3s65rzbFKj24cGLWHJmXp2k5eKSJHimQQGHDSfpMkhvdl'],
   ['HUTECHmt','Education','https://www.facebook.com/DAVN.vn/posts/pfbid0J9UBizQtt4MjSNZ4KbBXdPnh4ZChbft7eAaxcBKVCE955zq3PY5vdbs3JbsyrBqPl'],
   ['FitForce','Lifestyle','https://www.behance.net/gallery/106954181/FitForce-Fitness-Yoga'],
