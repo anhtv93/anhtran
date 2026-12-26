@@ -4,16 +4,37 @@
   functions = "netlify/functions"
 
 [[redirects]]
-  from = "/api/contact"
-  to = "/.netlify/functions/contact"
-  status = 200
-
-[[redirects]]
   from = "/api/appointment"
   to = "/.netlify/functions/appointment"
   status = 200
+  # chống gửi thư rác: mỗi địa chỉ mạng tối đa 5 lần mỗi phút
+  [redirects.rate_limit]
+    window_limit = 5
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+# File CV và hồ sơ cũ đã gỡ: báo 404 để Google xoá khỏi kết quả tìm kiếm
+[[redirects]]
+  from = "/CV_anhtranviet.com.pdf"
+  to = "/404.html"
+  status = 404
 
 [[redirects]]
-from = "/*"
-to = "/index.html"
-status = 200
+  from = "/CV_anhtranviet.com.print.pdf"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/Tran-Viet-Anh-CMO-Leadership-Profile"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/Tran-Viet-Anh-CMO-Leadership-Profile.html"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

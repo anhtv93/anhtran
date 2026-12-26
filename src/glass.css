@@ -1,0 +1,48 @@
+/* Nút kính: thân trong, viền bắt sáng. Vẽ tĩnh hoàn toàn để nhẹ máy: không làm mờ nền, không chạy theo con trỏ.
+   Chỉ hai màu: nền sáng thì nút tô đen, nền đen thì nút tô trắng. Đổi màu ở --solid (thân nút) và --on (chữ). */
+.pf-glass {
+  --solid: linear-gradient(180deg, #050506, #3d3d44) border-box; --on: #fff;
+  --clear: linear-gradient(165deg, rgb(255 255 255 / .75), rgb(255 255 255 / .2) 45%, rgb(255 255 255 / .7)) border-box;
+  --edge: inset 1.5px 1.5px 1px -.5px #fff, inset -1.5px -1.5px 1px -.5px #fff, inset 0 0 0 1px rgb(0 0 0 / .13), inset 5px 6px 9px -5px rgb(0 0 0 / .2), inset -5px -6px 9px -5px rgb(0 0 0 / .13), inset 0 0 14px rgb(255 255 255 / .9);
+  --edge-solid: inset 1.5px 1.5px 1px -.5px rgb(255 255 255 / .6), inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .5), inset 6px 7px 10px -6px rgb(255 255 255 / .35), inset -6px -8px 12px -7px rgb(255 255 255 / .4);
+  --drop: 0 1px 2px rgb(0 0 0 / .1), 0 10px 20px -10px rgb(0 0 0 / .34);
+}
+.pf-glass [data-dark], .pf-glass .pf-header:is(.is-dark, [data-open]), .pf-glass .pf-stack-card--1 {
+  --solid: linear-gradient(180deg, #fff, #d9d9df) border-box; --on: var(--ink);
+  --clear: linear-gradient(165deg, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 50%, rgb(255 255 255 / .12)) border-box;
+  --edge: inset 1.5px 1.5px 1px -.5px rgb(255 255 255 / .75), inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .13), inset 6px 7px 10px -6px rgb(255 255 255 / .26), inset -6px -7px 10px -6px rgb(255 255 255 / .2);
+  --edge-solid: inset 1.5px 1.5px 1px -.5px #fff, inset -1.5px -1.5px 1px -.5px #fff, inset 5px 6px 9px -5px rgb(0 0 0 / .2), inset -5px -7px 10px -5px rgb(0 0 0 / .24);
+  --drop: 0 12px 24px -12px #000;
+}
+
+/* thân kính: nút thường trong suốt; nút chính và nút đang chọn thì tô đặc. Rê hoặc bấm là đổi ngay, chỉ có cú nhún được chạy chuyển động */
+.pf-glass :is(.pf-pill, .pf-btn, .pf-menu, .pf-nav .pf-nav__cta) { border-color: transparent; transition: scale .15s ease-out; }
+.pf-glass .pf-pill { background: var(--clear); box-shadow: var(--drop); }
+.pf-glass :is(.pf-btn, .pf-menu, .pf-nav .pf-nav__cta, .pf-pill[aria-pressed='true'], .pf-pill:active) { border-color: transparent; background: var(--solid); box-shadow: var(--drop); color: var(--on); }
+.pf-glass :is(.pf-pill, .pf-btn, .pf-menu, .pf-nav .pf-nav__cta):active { scale: .96; }
+.pf-glass :is(.pf-pill, .pf-btn) svg { transition-duration: .15s; }
+@media (hover: hover) { .pf-glass :is(.pf-pill, .pf-btn:not(:disabled)):hover { border-color: transparent; background: var(--solid); color: var(--on); } }
+
+/* viền bắt sáng nằm trên cùng */
+.pf-glass .pf-menu, .pf-glass .pf-nav .pf-nav__cta { position: relative; }
+.pf-glass :is(.pf-pill, .pf-btn)::before { content: none; }
+.pf-glass :is(.pf-pill, .pf-btn, .pf-menu, .pf-nav__cta)::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--edge); pointer-events: none; }
+.pf-glass :is(.pf-pill, .pf-btn)::after { inset: -1.5px; }
+.pf-glass :is(.pf-btn, .pf-menu, .pf-nav__cta, .pf-pill[aria-pressed='true'], .pf-pill:active)::after { box-shadow: var(--edge-solid); }
+@media (hover: hover) { .pf-glass .pf-pill:hover::after { box-shadow: var(--edge-solid); } }
+.pf-glass .pf-filter .pf-pill { box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+
+/* các nút có hình riêng: nút "Chạm để xem", dấu cộng ở câu hỏi, nút chọn tệp */
+.pf-glass .pf-more__go, .pf-glass .pf-project-card--more button:is(:hover, :active) .pf-more__go { background: var(--solid); color: var(--on); box-shadow: var(--edge-solid), var(--drop); transition: scale .2s ease-out; }
+.pf-glass .pf-faq summary svg { background: var(--clear); box-shadow: var(--edge), var(--drop); transition: rotate .25s ease-out; }
+.pf-glass .pf-faq :is([open] summary svg, summary svg.is-formed) { background: var(--solid); box-shadow: var(--edge-solid); color: var(--on); }
+@media (hover: hover) { .pf-glass .pf-faq summary:hover svg { background: var(--solid); box-shadow: var(--edge-solid); color: var(--on); } }
+.pf-glass .pf-file__button { border-radius: 99px; background: var(--clear); box-shadow: var(--edge); }
+
+/* thanh menu: kính gần đục, không làm mờ nền vì phải tính lại ở từng khung hình */
+.pf-glass .pf-header { border-color: transparent; background: rgb(255 255 255 / .98); box-shadow: var(--edge), 0 14px 34px -18px rgb(0 0 0 / .4); }
+.pf-glass .pf-header.is-dark { background: rgb(22 22 25 / .98); box-shadow: var(--edge), 0 14px 34px -16px #000; }
+.pf-glass .pf-header[data-open] { background: none; box-shadow: none; } /* menu điện thoại phủ kín màn hình */
+.pf-glass .pf-nav__pill { background: linear-gradient(180deg, rgb(0 0 0 / .1), rgb(0 0 0 / .03)); box-shadow: var(--edge); transition: translate .3s var(--ease), width .3s var(--ease), opacity .2s; }
+.pf-glass .is-dark .pf-nav__pill { background: linear-gradient(180deg, rgb(255 255 255 / .08), rgb(255 255 255 / .2)); }
+@media (max-width: 799px) { .pf-glass .pf-nav .pf-nav__cta { background: none; box-shadow: none; } .pf-glass .pf-nav .pf-nav__cta:not([aria-current]) { color: inherit; } .pf-glass .pf-nav .pf-nav__cta[aria-current] { color: var(--yellow); } .pf-glass .pf-nav .pf-nav__cta::after { content: none; } }

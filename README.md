@@ -1,17 +1,27 @@
 # Portfolio (React + Vite)
 
-## Send Hi email backend
+- `src/content.js`: toàn bộ chữ, link, ảnh. Sửa nội dung ở đây.
+- `src/styles.css`: giao diện. `src/useScrollStory.js`: hiệu ứng theo cuộn. `src/Scene.jsx`: hạt 3D (chỉnh nhanh ở `COUNT`, `LOOK`, `TEMPO`); `src/particles/`: lõi hạt GPU, các hình, đường bay giữa hai mục (`trek.js`).
+- Thêm ảnh: chép vào `public/assets` hoặc `public/Logos`, chạy `npm run images`, rồi xoá ảnh gốc.
+- Ảnh gốc chất lượng cao nằm trong `.image-backup` (chỉ ở máy, không đưa lên GitHub).
 
-`Send Hi` now calls a local backend API (`POST /api/contact`) and sends an HTML email table to `CONTACT_TO` (default `4nhtran@gmail.com`).
+## Bảo mật
 
-### Setup
+- `public/_headers` (Netlify), `vercel.json` (Vercel): chính sách chặn mã lạ. Thêm công cụ mới vào Tag Manager thì phải thêm tên miền của nó vào đây.
+- `public/robots.txt`, `netlify/edge-functions/no-ai.js`: từ chối robot AI, vẫn cho Google và Bing.
+- `src/guard.js`: chặn chuột phải, phím mở công cụ lập trình, sao chép. Chỉ bật ở bản phát hành.
+- `server/appointment.js`: kiểm tra form, bẫy robot, giới hạn số lần gửi. Dùng chung cho cả ba nơi nhận form.
 
-1. Copy `.env.example` to `.env` and fill SMTP values.
-2. For Gmail, `SMTP_PASS` must be a Google App Password (not your normal Gmail password).
-3. Start backend: `npm run dev:server` (or `npm run server`).
-4. Start frontend: `npm run dev`.
+## SEO
 
-Or run both at once: `npm run dev:full`.
+- `index.html`: tên trang, mô tả, ảnh khi chia sẻ link.
+- `scripts/prerender.mjs`: chạy cuối `npm run build`, dựng sẵn chữ trong trang vào HTML cho Google đọc, tạo dữ liệu có cấu trúc và `sitemap.xml` từ `src/content.js`.
+- `public/favicon.ico`, `favicon-192.png`, `apple-touch-icon.png`: thu nhỏ từ `public/logo.png`.
+
+## Local
+
+1. Create `.env` with `SMTP_HOST` (or `SMTP_SERVICE`), `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO`. For Gmail, `SMTP_PASS` must be a Google App Password.
+2. `npm run dev` starts the site and the local mail server.
 
 ## Appointment form on Netlify and Vercel
 

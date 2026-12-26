@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.image-backup/
+website-content.txt
 .env
 .env.*
 !.env.example
