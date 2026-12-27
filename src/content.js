@@ -390,7 +390,7 @@ export const STEPS = [
   { title: 'Chọn hình thức', body: 'Hai bên chốt ngân sách, chi phí, đãi ngộ và chọn một trong ba hình thức sau đây.' },
 ];
 export const WAYS = [
-  { name: 'Full-time', role: 'Quản lý Marketing', price: '30 triệu', unit: '/ tháng', extra: 'Bonus và phúc lợi cơ bản', place: 'Làm tại văn phòng', fit: 'Hợp với SME cần người chịu trách nhiệm về kết quả marketing.' },
+  { name: 'Full-time', role: 'Quản lý Marketing', price: '20–30 triệu', unit: '/ tháng', extra: 'Tuỳ thuộc phạm vi công việc + Bonus + Phúc\u00a0lợi\u00a0NLĐ', place: 'Làm tại văn phòng', fit: 'Hợp với SME cần người chịu trách nhiệm về kết quả marketing.' },
   { name: 'Part-time', role: 'Tư vấn marketing', price: '200.000đ', unit: '/ giờ', extra: 'Tính theo giờ làm thực tế', place: 'Làm từ xa, lên văn phòng 2 buổi/tuần', fit: 'Hợp với SME cần người xây dựng marketing từ đầu, hoặc đã có đội ngũ và cần người định hướng.' },
   { name: 'Theo dự án', role: 'Quản lý dự án', price: '6–15 triệu+', unit: '/ dự án', extra: 'Thanh toán theo hợp đồng', place: 'Tạm ứng 50% để chi trả chi phí triển khai', fit: 'Hợp với SME có nhiều đầu việc marketing cùng lúc nhưng thiếu người làm.' },
 ];
